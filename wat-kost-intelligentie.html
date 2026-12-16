@@ -213,6 +213,7 @@ dialog :focus-visible{outline-color:var(--board)}
       <tr><th>MacBook Pro M5 Max, 128 GB, 2 TB</th><td>€ 6.400</td><td>€ 7.749 inclusief btw bij <a href="https://upgreatest.nl/product/5060/macbook-pro-16-inch-m5-max-18x-cpu-40x-gpu-128gb-2tb-spacezwart">een Nederlandse winkel</a>.</td></tr>
       <tr><th>Mac Studio M5 Ultra, 512 GB, 1 TB</th><td>€ 20.800</td><td>€ 25.129 inclusief btw volgens <a href="https://www.bright.nl/nieuws/2152659/mac-studio-krijgt-upgrade-en-kost-nu-bijna-net-zoveel-als-een-volkswagen-polo.html">Bright</a>.</td></tr>
       <tr><th>GPU-server, 8x NVIDIA B300, 2.304 GB</th><td>€ 665.000</td><td>Schatting: € 500.000 aanschaf plus € 55.000 per jaar voor stroom en plaatsing, zonder beheer. Het vermogen is <a href="https://www.nvidia.com/en-eu/data-center/dgx-b300">ongeveer 14 kW volgens NVIDIA</a>. <a href="https://gpuaas.com/blog/b300-node-price-q4-2026">Offertes</a> lopen van $ 300.000 tot $ 795.000.</td></tr>
+      <tr><th>Kimi op gehuurde GPU’s (Azure)</th><td>ongeveer €&nbsp;180 per uur</td><td>Twee machines met elk 8 NVIDIA H200-GPU’s, samen 2.256 GB, voor $&nbsp;101,76 per machine per uur in Noord-Europa (<a href="https://prices.azure.com/api/retail/prices?$filter=armSkuName%20eq%20%27Standard_ND96isr_H200_v5%27">prijslijst van Azure</a>). Voor de B300 publiceert Azure geen prijs. Drie jaar lang dag en nacht huren kost €&nbsp;4,8 miljoen, of €&nbsp;2,4 miljoen als je je voor drie jaar vastlegt. Huren per uur is alleen goedkoper dan de eigen server als de machines minder dan ongeveer 24 uur per week aanstaan.</td></tr>
       <tr><th>Frontier-abonnement</th><td>€ 6.480</td><td>€ 180 per maand, <a href="https://ditkost.nl/wat-kost-claude-max/">Claude Max 20x</a>. Er geldt een gebruikslimiet.</td></tr>
       <tr><th>Kimi via een API</th><td>€ 740</td><td>Aanname: 15 miljoen tokens per persoon per maand, voor gemiddeld $ 1,54 per miljoen (<a href="https://artificialanalysis.ai/models/kimi-k3-1-pro">Artificial Analysis</a>, 70% uit cache). Bij tien keer zoveel gebruik is het € 7.400.</td></tr>
       <tr><th>Teamscène</th><td>1 Mac Studio per 10 developers, 1 GPU-server voor iedereen</td><td>Aannames. Tien developers op één Mac Studio is optimistisch: wie tegelijk werkt, deelt de snelheid. Stroom voor de Mac Studio is niet meegerekend.</td></tr>
@@ -231,7 +232,7 @@ const nl = (n, d = 0) => n.toLocaleString('nl-NL', { minimumFractionDigits: d, m
 
 /* ---------- cijfers: pas ze hier aan, en zet dan ook de peildatum goed ---------- */
 const ASOF = '2026-12-16';
-const PRICE = { laptop: 6400, studio: 20800, rackBuy: 500000, rackYear: 55000, subMonth: 180, api: 740 };
+const PRICE = { laptop: 6400, studio: 20800, rackBuy: 500000, rackYear: 55000, rentHour: 180, subMonth: 180, api: 740 };
 const RACK3 = PRICE.rackBuy + 3 * PRICE.rackYear, SUB3 = PRICE.subMonth * 36, PER_STUDIO = 10;
 
 document.querySelectorAll('[data-asof]').forEach(e => { e.dateTime = ASOF; e.textContent = new Date(ASOF + 'T12:00').toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' }); });
@@ -501,7 +502,7 @@ const s4 = (() => {
       'Elke streep naar rechts is tien keer zo duur, en hoger is slimmer. Linksboven wil je dus zijn. Bij elke stap komt er een punt bij: wijs het aan voor de onderbouwing.',
       'Onderaan staat gpt-oss-120b. Dat neemt evenveel geheugen in, maar scoort 4. Lokale modellen gaan dus hard vooruit op dezelfde hardware.',
       'Met een Mac Studio heb je 41 punten op je eigen bureau staan. Voor één persoon is het wel veel geld.',
-      'Zes punten erbij voor ruim dertig keer de prijs van de Mac Studio. Dit doe je alleen als data het pand niet uit mag en je veel gebruikers hebt.',
+      `Zes punten erbij voor ruim dertig keer de prijs van de Mac Studio. Dit doe je alleen als data het pand niet uit mag en je veel gebruikers hebt. Genoeg GPU’s huren op Azure kost ongeveer ${eur(PRICE.rentHour)} per uur: evenveel als een maand frontier-abonnement.`,
       'Het voordeel van open weights is hier vooral dat je kunt kiezen uit aanbieders. De prijs gaat uit van 15 miljoen tokens per maand. Wie de hele dag agents draait, zit al snel op het tienvoudige.',
       'Hier draait het om: zelfde bedrag, 25 tegenover 65 punten. De laptop houdt twee voordelen: je data blijft binnen en er is geen limiet.'],
     layout() {
