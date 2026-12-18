@@ -210,6 +210,7 @@ dialog :focus-visible{outline-color:var(--board)}
       <tr><th>DeepSeek V4.1 Flash</th><td>432 GB, ongeveer 50 tokens per seconde</td><td><a href="https://huggingface.co/mlx-community/DeepSeek-V4.1-Flash-1214-oQ4e-mtp">MLX-versie oQ4e op Hugging Face</a>. Snelheid is een <a href="https://llmcheck.net/models/deepseek-v41-flash-on-m5-ultra/">communitymeting</a> op een M5 Ultra met 512 GB, met de versie van oktober.</td></tr>
       <tr><th>Kimi K3.1 Pro</th><td>1.561 GB, 32 tokens per seconde via een API</td><td><a href="https://huggingface.co/moonshotai/Kimi-K3.1-Pro">Hugging Face</a> en <a href="https://artificialanalysis.ai/models/kimi-k3-1-pro">Artificial Analysis</a>.</td></tr>
       <tr><th>Kimi op een Mac Studio</th><td>ongeveer 0,4 token per seconde</td><td>Berekend, niet gemeten. Per token is 58 GB nodig. Twee derde daarvan moet van de ssd komen, met 14 GB per seconde als aanname.</td></tr>
+      <tr><th>Claude Fable 5.2</th><td>naar schatting 2,8 tot 5,6 TB</td><td>Anthropic maakt de omvang niet bekend. Voor Fable 5 noemde de Financial Times ongeveer 5 biljoen parameters (<a href="https://en.wikipedia.org/wiki/Claude_Mythos">Wikipedia</a>). <a href="https://lifearchitect.substack.com/p/the-memo-special-edition-claude-fable-24d">Life Architect</a> schat Fable 5.2 op ongeveer 10 biljoen. Omgerekend met 4,5 bit per parameter, net als Kimi: 1.561 GB voor 2.780 miljard parameters.</td></tr>
       <tr><th>MacBook Pro M5 Max, 128 GB, 2 TB</th><td>€ 6.400</td><td>€ 7.749 inclusief btw bij <a href="https://upgreatest.nl/product/5060/macbook-pro-16-inch-m5-max-18x-cpu-40x-gpu-128gb-2tb-spacezwart">een Nederlandse winkel</a>.</td></tr>
       <tr><th>Mac Studio M5 Ultra, 512 GB, 1 TB</th><td>€ 20.800</td><td>€ 25.129 inclusief btw volgens <a href="https://www.bright.nl/nieuws/2152659/mac-studio-krijgt-upgrade-en-kost-nu-bijna-net-zoveel-als-een-volkswagen-polo.html">Bright</a>.</td></tr>
       <tr><th>GPU-server, 8x NVIDIA B300, 2.304 GB</th><td>€ 665.000</td><td>Schatting: € 500.000 aanschaf plus € 55.000 per jaar voor stroom en plaatsing, zonder beheer. Het vermogen is <a href="https://www.nvidia.com/en-eu/data-center/dgx-b300">ongeveer 14 kW volgens NVIDIA</a>. <a href="https://gpuaas.com/blog/b300-node-price-q4-2026">Offertes</a> lopen van $ 300.000 tot $ 795.000.</td></tr>
@@ -305,7 +306,8 @@ const s1 = (() => {
 /* ================= scène 2: past het? ================= */
 const s2 = (() => {
   const root = $('#s2 .stage'), cv = $('canvas', root);
-  const Q = { n: 60, c: C.laptop, a: 'Qwen4 35B' }, D = { n: 432, c: C.studio, a: 'DeepSeek V4.1 Flash' }, K = { n: 1561, c: C.rack, a: 'Kimi K3.1 Pro' };
+  const Q = { n: 60, c: C.laptop, a: 'Qwen4 35B' }, D = { n: 432, c: C.studio, a: 'DeepSeek V4.1 Flash' }, K = { n: 1561, c: C.rack, a: 'Kimi K3.1 Pro' },
+    F = { n: 5615, c: C.cloud, a: 'Claude Fable 5.2', f: '<strong>2 à 3 servers nodig</strong><span>Claude Fable 5.2, geschat</span>' };   /* bovenkant van de schatting, zie Cijfers */
   const box = [
     { cols: 16, rows: 8, a: 'MacBook Pro', b: 'M5 Max, 128 GB', p: eur(PRICE.laptop) },
     { cols: 32, rows: 16, a: 'Mac Studio', b: 'M5 Ultra, 512 GB', p: eur(PRICE.studio) },
@@ -324,8 +326,9 @@ const s2 = (() => {
     { fill: [Q, D, 0], drop: 1, t: 'DeepSeek is <b>432 GB</b> en past in de Mac Studio, met weinig over.' },
     { fill: [K, D, 0], drop: 0, t: 'Kimi is <b>1.561 GB</b>. Dat wordt niets op de laptop.' },
     { fill: [Q, K, 0], drop: 1, t: 'In de Mac Studio past een derde.' },
-    { fill: [Q, D, K], drop: 2, price: 1, t: 'Pas een server met acht datacenter-GPU’s is groot genoeg.' }];
-  const spill = Array.from({ length: 1600 }, () => [rnd(), rnd() * 2 - 1, .55 + rnd() * .6]);
+    { fill: [Q, D, K], drop: 2, price: 1, t: 'Pas een server met acht datacenter-GPU’s is groot genoeg.' },
+    { fill: [Q, D, F], drop: 2, price: 1, t: 'Claude Fable 5.2 is naar schatting <b>2,8 tot 5,6 TB</b>. Ook deze server is te klein.' }];
+  const spill = Array.from({ length: 3400 }, () => [rnd(), rnd() * 2 - 1, .55 + rnd() * .6]);
   let g, t, base, st = ST[0], t0 = 0;
   const dur = n => 450 + Math.sqrt(n) * 38;
   return {
@@ -336,7 +339,8 @@ const s2 = (() => {
       'DeepSeek is een open model dat bijna zo hoog scoort als Kimi en wel op een bureau past. Het gaat om een gecomprimeerde versie. Er blijft zo’n 80 GB over voor context en macOS.',
       'Kimi heeft open weights. Dat betekent dat je het model mag downloaden, niet dat het past. Dit is ruim 12 keer het geheugen van de laptop.',
       'Ook 512 GB is drie keer te weinig.',
-      `De ruimte die overblijft is nodig voor de context van alle gebruikers. Na de aanschaf loopt de teller door: op vol vermogen trekt de server ongeveer 14 kW. Stroom en plaatsing kosten samen zo’n ${eur(Math.round(PRICE.rackYear / 365 / 10) * 10)} per dag, en beheer is dan nog niet meegerekend.`],
+      `De ruimte die overblijft is nodig voor de context van alle gebruikers. Na de aanschaf loopt de teller door: op vol vermogen trekt de server ongeveer 14 kW. Stroom en plaatsing kosten samen zo’n ${eur(Math.round(PRICE.rackYear / 365 / 10) * 10)} per dag, en beheer is dan nog niet meegerekend.`,
+      'Anthropic maakt de omvang niet bekend. Schattingen lopen van 5 biljoen parameters (Financial Times, voor Fable 5) tot 10 biljoen (Life Architect). Even sterk gecomprimeerd als Kimi zijn dat twee à drie van deze servers, alleen al voor het model.'],
     layout() {
       g = fit(cv); const r = rem(), lab = r * 6, top = r * 3.1;
       base = g.H - lab;
@@ -354,7 +358,7 @@ const s2 = (() => {
       caption('s2', st.t);
       box.forEach((b, i) => {
         const m = st.fill[i]; b.f.classList.remove('on');
-        if (m) b.f.innerHTML = m.n > b.cap ? `<strong>${nl(Math.round(m.n / b.cap))}× te groot</strong><span>${m.a}</span>` : `<strong>${nl(m.n)} GB</strong><span>${m.a}</span>`;
+        if (m) b.f.innerHTML = m.f || (m.n > b.cap ? `<strong>${nl(Math.round(m.n / b.cap))}× te groot</strong><span>${m.a}</span>` : `<strong>${nl(m.n)} GB</strong><span>${m.a}</span>`);
         if (m && i !== st.drop) b.f.classList.add('on');
         b.l.querySelectorAll('.fade').forEach(e => e.classList.toggle('on', !!st.price));
       });
