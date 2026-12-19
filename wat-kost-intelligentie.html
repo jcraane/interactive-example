@@ -206,7 +206,7 @@ dialog :focus-visible{outline-color:var(--board)}
     <thead><tr><th>Wat</th><th>Waarde</th><th>Waar het vandaan komt</th></tr></thead>
     <tbody>
       <tr><th>Intelligence Index</th><td>Claude Fable 5.2: 62<br>Kimi K3.1 Pro: 43<br>DeepSeek V4.1 Flash: 38<br>Mistral 5 Nano: 33<br>Qwen4 35B A3B: 24</td><td><a href="https://artificialanalysis.ai/leaderboards/models">Artificial Analysis</a>, index v5.1, steeds de hoogste denkstand. Ter vergelijking: Claude Haiku 5.5 scoort 34. De score hoort bij het originele model. De gecomprimeerde versie die lokaal draait kan iets lager uitkomen.</td></tr>
-      <tr><th>Mistral 5 Nano</th><td>58,4 GB, ongeveer 70 tokens per seconde</td><td>Gemeten op een MacBook Pro M5 Max met 128 GB, met de <a href="https://huggingface.co/mlx-community/NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp">MLX-versie oQ4e</a>. Het is een preview, <a href="https://mistral.ai/news/mistral-5/">aangekondigd op 17 december 2026</a>. Bedrijven met meer dan 1 miljard dollar omzet hebben een aparte licentie nodig.</td></tr>
+      <tr><th>Mistral 5 Nano</th><td>58,4 GB, ongeveer 100 tokens per seconde</td><td>Gemeten bij complexe programmeertaken op een MacBook Pro M5 Max met 128 GB; eerdere tests kwamen op ongeveer 70. Met de <a href="https://huggingface.co/mlx-community/NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp">MLX-versie oQ4e</a> en MTP, dat meerdere tokens tegelijk voorspelt. Het is een preview, <a href="https://mistral.ai/news/mistral-5/">aangekondigd op 17 december 2026</a>. Bedrijven met meer dan 1 miljard dollar omzet hebben een aparte licentie nodig.</td></tr>
       <tr><th>Qwen4 35B A3B</th><td>59,9 GB</td><td>Bestandsgrootte van de 8-bit MLX-versie. Staat alleen als vergelijking in ‘Wat krijg je voor je geld?’.</td></tr>
       <tr><th>DeepSeek V4.1 Flash</th><td>432 GB, ongeveer 50 tokens per seconde</td><td><a href="https://huggingface.co/mlx-community/DeepSeek-V4.1-Flash-1214-oQ4e-mtp">MLX-versie oQ4e op Hugging Face</a>. Snelheid is een <a href="https://llmcheck.net/models/deepseek-v41-flash-on-m5-ultra/">communitymeting</a> op een M5 Ultra met 512 GB, met de versie van oktober.</td></tr>
       <tr><th>Kimi K3.1 Pro</th><td>1.561 GB, 32 tokens per seconde via een API</td><td><a href="https://huggingface.co/moonshotai/Kimi-K3.1-Pro">Hugging Face</a> en <a href="https://artificialanalysis.ai/models/kimi-k3-1-pro">Artificial Analysis</a>.</td></tr>
@@ -407,7 +407,7 @@ const s2 = (() => {
 const s3 = (() => {
   const root = $('#s3 .stage'), cv = $('canvas', root), clock = $('#clock'), race = $('#race');
   const L = [
-    { a: 'Mistral', b: 'op de MacBook', r: 70, act: 7, tot: 95, c: C.laptop, u: 'per seconde' },
+    { a: 'Mistral', b: 'op de MacBook', r: 100, act: 7, tot: 95, c: C.laptop, u: 'per seconde' },
     { a: 'DeepSeek', b: 'op de Mac Studio', r: 50, act: 16, tot: 552, c: C.studio, u: 'per seconde' },
     { a: 'Kimi', b: 'via een API', r: 32, act: 104, tot: 2780, c: C.rack, u: 'per seconde' },
     { a: 'Kimi', b: 'op de Mac Studio', r: .36, act: 104, tot: 2780, c: C.rack, u: 'per seconde, berekend' }];
