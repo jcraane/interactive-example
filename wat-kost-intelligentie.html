@@ -205,8 +205,9 @@ dialog :focus-visible{outline-color:var(--board)}
   <div class="wrap"><table>
     <thead><tr><th>Wat</th><th>Waarde</th><th>Waar het vandaan komt</th></tr></thead>
     <tbody>
-      <tr><th>Intelligence Index</th><td>Claude Fable 5.2: 65<br>Kimi K3.1 Pro: 47<br>DeepSeek V4.1 Flash: 41<br>Qwen4 35B A3B: 25<br>gpt-oss-120b: 4</td><td><a href="https://artificialanalysis.ai/leaderboards/models">Artificial Analysis</a>, index v5.0.2, steeds de hoogste denkstand. De score hoort bij het originele model. De gecomprimeerde versie die lokaal draait kan iets lager uitkomen. Het bestand van gpt-oss-120b is 61 GB (MXFP4).</td></tr>
-      <tr><th>Qwen4 35B A3B</th><td>59,9 GB, ongeveer 100 tokens per seconde</td><td>Gemeten op een MacBook Pro M5 Max met 128 GB: bestandsgrootte van de 8-bit MLX-versie, snelheid in OpenCode. Van die 59,9 GB is ruim 21 GB N-gram-embeddings.</td></tr>
+      <tr><th>Intelligence Index</th><td>Claude Fable 5.2: 62<br>Kimi K3.1 Pro: 43<br>DeepSeek V4.1 Flash: 38<br>Mistral 5 Nano: 33<br>Qwen4 35B A3B: 24</td><td><a href="https://artificialanalysis.ai/leaderboards/models">Artificial Analysis</a>, index v5.1, steeds de hoogste denkstand. Ter vergelijking: Claude Haiku 5.5 scoort 34. De score hoort bij het originele model. De gecomprimeerde versie die lokaal draait kan iets lager uitkomen.</td></tr>
+      <tr><th>Mistral 5 Nano</th><td>58,4 GB, ongeveer 70 tokens per seconde</td><td>Gemeten op een MacBook Pro M5 Max met 128 GB, met de <a href="https://huggingface.co/mlx-community/NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp">MLX-versie oQ4e</a>. Het is een preview, <a href="https://mistral.ai/news/mistral-5/">aangekondigd op 17 december 2026</a>. Bedrijven met meer dan 1 miljard dollar omzet hebben een aparte licentie nodig.</td></tr>
+      <tr><th>Qwen4 35B A3B</th><td>59,9 GB</td><td>Bestandsgrootte van de 8-bit MLX-versie. Staat alleen als vergelijking in ‘Wat krijg je voor je geld?’.</td></tr>
       <tr><th>DeepSeek V4.1 Flash</th><td>432 GB, ongeveer 50 tokens per seconde</td><td><a href="https://huggingface.co/mlx-community/DeepSeek-V4.1-Flash-1214-oQ4e-mtp">MLX-versie oQ4e op Hugging Face</a>. Snelheid is een <a href="https://llmcheck.net/models/deepseek-v41-flash-on-m5-ultra/">communitymeting</a> op een M5 Ultra met 512 GB, met de versie van oktober.</td></tr>
       <tr><th>Kimi K3.1 Pro</th><td>1.561 GB, 32 tokens per seconde via een API</td><td><a href="https://huggingface.co/moonshotai/Kimi-K3.1-Pro">Hugging Face</a> en <a href="https://artificialanalysis.ai/models/kimi-k3-1-pro">Artificial Analysis</a>.</td></tr>
       <tr><th>Kimi op een Mac Studio</th><td>ongeveer 0,4 token per seconde</td><td>Berekend, niet gemeten. Per token is 58 GB nodig. Twee derde daarvan moet van de ssd komen, met 14 GB per seconde als aanname.</td></tr>
@@ -232,8 +233,9 @@ const eur = n => '€ ' + Math.round(n).toLocaleString('nl-NL');
 const nl = (n, d = 0) => n.toLocaleString('nl-NL', { minimumFractionDigits: d, maximumFractionDigits: d });
 
 /* ---------- cijfers: pas ze hier aan, en zet dan ook de peildatum goed ---------- */
-const ASOF = '2026-12-16';
+const ASOF = '2026-12-19';
 const PRICE = { laptop: 6400, studio: 20800, rackBuy: 500000, rackYear: 55000, rentHour: 180, subMonth: 180, api: 740 };
+const SCORE = { laptop: 33, old: 24, studio: 38, rack: 43, cloud: 62 };   /* Intelligence Index v5.1, zie ook de tabel Cijfers */
 const RACK3 = PRICE.rackBuy + 3 * PRICE.rackYear, SUB3 = PRICE.subMonth * 36, PER_STUDIO = 10;
 
 document.querySelectorAll('[data-asof]').forEach(e => { e.dateTime = ASOF; e.textContent = new Date(ASOF + 'T12:00').toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' }); });
@@ -256,10 +258,10 @@ const caption = (id, t) => { const c = $('#' + id + ' .caption'); if (c.innerHTM
 const s1 = (() => {
   const root = $('#s1 .stage'), cv = $('canvas', root);
   const T = [
-    { n: 25, c: C.laptop, a: 'Qwen4 35B', b: 'op je laptop' },
-    { n: 41, c: C.studio, a: 'DeepSeek V4.1 Flash', b: 'op een Mac Studio' },
-    { n: 47, c: C.rack, a: 'Kimi K3.1 Pro', b: 'in een datacenter' },
-    { n: 65, c: C.cloud, a: 'Claude Fable 5.2', b: 'frontier, in de cloud' }];
+    { n: SCORE.laptop, c: C.laptop, a: 'Mistral 5 Nano', b: 'op je laptop' },
+    { n: SCORE.studio, c: C.studio, a: 'DeepSeek V4.1 Flash', b: 'op een Mac Studio' },
+    { n: SCORE.rack, c: C.rack, a: 'Kimi K3.1 Pro', b: 'in een datacenter' },
+    { n: SCORE.cloud, c: C.cloud, a: 'Claude Fable 5.2', b: 'frontier, in de cloud' }];
   T.forEach(t => { t.s = el(root, 'score', '0'); t.l = el(root, 'lab', `<strong>${t.a}</strong><span>${t.b}</span><span class="tag fade">€ ?</span>`); });
   let g, t0 = 0, tile, base;
   const GAP = 26, STAG = 260;
@@ -306,7 +308,7 @@ const s1 = (() => {
 /* ================= scène 2: past het? ================= */
 const s2 = (() => {
   const root = $('#s2 .stage'), cv = $('canvas', root);
-  const Q = { n: 60, c: C.laptop, a: 'Qwen4 35B' }, D = { n: 432, c: C.studio, a: 'DeepSeek V4.1 Flash' }, K = { n: 1561, c: C.rack, a: 'Kimi K3.1 Pro' },
+  const N = { n: 58, c: C.laptop, a: 'Mistral 5 Nano' }, D = { n: 432, c: C.studio, a: 'DeepSeek V4.1 Flash' }, K = { n: 1561, c: C.rack, a: 'Kimi K3.1 Pro' },
     F = { n: 5615, c: C.cloud, a: 'Claude Fable 5.2', f: '<strong>2 à 3 servers nodig</strong><span>Claude Fable 5.2, geschat</span>' };   /* bovenkant van de schatting, zie Cijfers */
   const box = [
     { cols: 16, rows: 8, a: 'MacBook Pro', b: 'M5 Max, 128 GB', p: eur(PRICE.laptop) },
@@ -322,12 +324,12 @@ const s2 = (() => {
   });
   const ST = [
     { fill: [0, 0, 0], t: 'Eén blokje is één gigabyte geheugen.' },
-    { fill: [Q, 0, 0], drop: 0, t: 'Qwen4 is <b>60 GB</b> en vult nog niet de helft van de laptop.' },
-    { fill: [Q, D, 0], drop: 1, t: 'DeepSeek is <b>432 GB</b> en past in de Mac Studio, met weinig over.' },
+    { fill: [N, 0, 0], drop: 0, t: 'Mistral 5 Nano is <b>58 GB</b> en vult nog niet de helft van de laptop.' },
+    { fill: [N, D, 0], drop: 1, t: 'DeepSeek is <b>432 GB</b> en past in de Mac Studio, met weinig over.' },
     { fill: [K, D, 0], drop: 0, t: 'Kimi is <b>1.561 GB</b>. Dat wordt niets op de laptop.' },
-    { fill: [Q, K, 0], drop: 1, t: 'In de Mac Studio past een derde.' },
-    { fill: [Q, D, K], drop: 2, price: 1, t: 'Pas een server met acht datacenter-GPU’s is groot genoeg.' },
-    { fill: [Q, D, F], drop: 2, price: 1, t: 'Claude Fable 5.2 is naar schatting <b>2,8 tot 5,6 TB</b>. Ook deze server is te klein.' }];
+    { fill: [N, K, 0], drop: 1, t: 'In de Mac Studio past een derde.' },
+    { fill: [N, D, K], drop: 2, price: 1, t: 'Pas een server met acht datacenter-GPU’s is groot genoeg.' },
+    { fill: [N, D, F], drop: 2, price: 1, t: 'Claude Fable 5.2 is naar schatting <b>2,8 tot 5,6 TB</b>. Ook deze server is te klein.' }];
   const spill = Array.from({ length: 3400 }, () => [rnd(), rnd() * 2 - 1, .55 + rnd() * .6]);
   let g, t, base, st = ST[0], t0 = 0;
   const dur = n => 450 + Math.sqrt(n) * 38;
@@ -335,7 +337,7 @@ const s2 = (() => {
     name: 'Past het?', steps: ST.length,
     notes: [
       'Alles in dit beeld is op schaal. Een model moet in zijn geheel in het geheugen passen, anders wordt het onbruikbaar traag. Dat is de eerste drempel.',
-      'Gemeten: 59,9 GB op schijf. Het model heet 35B, maar er zit ook ruim 21 GB aan N-gram-embeddings bij, een soort opzoektabel voor woordreeksen. Er blijft genoeg over voor je gewone werk en voor de context: de tekst waar het model mee bezig is.',
+      'Gemeten: 58,4 GB op schijf. Toch heeft het model 95 miljard parameters. Dat past omdat Mistral het al in een compact 4-bits formaat uitbrengt. Er blijft genoeg over voor je gewone werk en voor de context: de tekst waar het model mee bezig is.',
       'DeepSeek is een open model dat bijna zo hoog scoort als Kimi en wel op een bureau past. Het gaat om een gecomprimeerde versie. Er blijft zo’n 80 GB over voor context en macOS.',
       'Kimi heeft open weights. Dat betekent dat je het model mag downloaden, niet dat het past. Dit is ruim 12 keer het geheugen van de laptop.',
       'Ook 512 GB is drie keer te weinig.',
@@ -405,7 +407,7 @@ const s2 = (() => {
 const s3 = (() => {
   const root = $('#s3 .stage'), cv = $('canvas', root), clock = $('#clock'), race = $('#race');
   const L = [
-    { a: 'Qwen4', b: 'op de MacBook', r: 100, act: 3, tot: 35, c: C.laptop, u: 'per seconde' },
+    { a: 'Mistral', b: 'op de MacBook', r: 70, act: 7, tot: 95, c: C.laptop, u: 'per seconde' },
     { a: 'DeepSeek', b: 'op de Mac Studio', r: 50, act: 16, tot: 552, c: C.studio, u: 'per seconde' },
     { a: 'Kimi', b: 'via een API', r: 32, act: 104, tot: 2780, c: C.rack, u: 'per seconde' },
     { a: 'Kimi', b: 'op de Mac Studio', r: .36, act: 104, tot: 2780, c: C.rack, u: 'per seconde, berekend' }];
@@ -422,7 +424,7 @@ const s3 = (() => {
     name: 'Hoe snel?', steps: 2,
     notes: [
       'Een token is een stukje tekst, vaak een deel van een woord. Deze modellen gebruiken per token maar een paar procent van zichzelf (Mixture-of-Experts). Het hele model bepaalt of het past, het actieve deel bepaalt hoe snel het is.',
-      'Dit is echt tempo, geen versnelde animatie. Vuistregel: snelheid is geheugenbandbreedte gedeeld door de data per token. De MacBook leest 614 GB per seconde en Qwen4 heeft er zo’n 3 nodig. Kimi heeft er 58 nodig, en op de Mac Studio moet het meeste van de ssd komen.'],
+      'Dit is echt tempo, geen versnelde animatie. Vuistregel: snelheid is geheugenbandbreedte gedeeld door de data per token. De MacBook leest 614 GB per seconde en Mistral heeft er zo’n 4 nodig. Kimi heeft er 58 nodig, en op de Mac Studio moet het meeste van de ssd komen.'],
     layout() {
       g = fit(cv); const r = rem(); laneH = g.H / 4;
       const narrow = g.W < 700;
@@ -484,19 +486,19 @@ const s4 = (() => {
     rack: '<rect x="5" y="4" width="14" height="4.6"/><rect x="5" y="9.7" width="14" height="4.6"/><rect x="5" y="15.4" width="14" height="4.6"/>',
     cloud: '<path d="M7 17.5a3.7 3.7 0 0 1-.3-7.4 5.3 5.3 0 0 1 10.2-.6 4 4 0 0 1 .3 8z"/>' };
   const P = [
-    { s: 1, x: PRICE.laptop, y: 25, c: C.laptop, i: 'laptop', n: 'Qwen4 op je laptop', side: 1, tip: 'Aanschaf MacBook Pro M5 Max met 128 GB. Je hebt er ook gewoon een werklaptop aan.' },
-    { s: 1, x: PRICE.laptop, y: 4, c: C['silk-2'], small: 1, n: 'gpt-oss-120b, zelfde laptop', side: 1, tip: 'Neemt met 61 GB evenveel geheugen in als Qwen4, maar komt uit 2025.' },
-    { s: 2, x: PRICE.studio, y: 41, c: C.studio, i: 'studio', n: 'DeepSeek op een Mac Studio', side: 1, dy: 1, tip: 'Aanschaf Mac Studio M5 Ultra met 512 GB.' },
-    { s: 3, x: RACK3, y: 47, c: C.rack, i: 'rack', n: 'Kimi op een eigen server', side: -1, tip: 'Schatting: € 500.000 aanschaf plus drie keer € 55.000 voor stroom en plaatsing.' },
-    { s: 4, x: PRICE.api, y: 47, c: C.rack, i: 'cloud', n: 'Kimi via een API', side: 1, dy: -1.25, tip: 'Bij 15 miljoen tokens per maand. Bij tien keer zoveel gebruik wordt het € 7.400.' },
-    { s: 5, x: SUB3, y: 65, c: C.cloud, i: 'cloud', n: 'Frontier-abonnement', side: 1, tip: 'Claude Fable 5.2, € 180 per maand, met een gebruikslimiet.' }];
+    { s: 1, x: PRICE.laptop, y: SCORE.laptop, c: C.laptop, i: 'laptop', n: 'Mistral op je laptop', side: -1, left: 1, tip: 'Aanschaf MacBook Pro M5 Max met 128 GB. Je hebt er ook gewoon een werklaptop aan.' },
+    { s: 1, x: PRICE.laptop, y: SCORE.old, c: C['silk-2'], small: 1, n: 'Qwen4 35B, zelfde laptop', side: -1, left: 1, tip: 'Neemt met 60 GB evenveel geheugen in als Mistral 5 Nano.' },
+    { s: 2, x: PRICE.studio, y: SCORE.studio, c: C.studio, i: 'studio', n: 'DeepSeek op een Mac Studio', side: 1, dy: 1, tip: 'Aanschaf Mac Studio M5 Ultra met 512 GB.' },
+    { s: 3, x: RACK3, y: SCORE.rack, c: C.rack, i: 'rack', n: 'Kimi op een eigen server', side: -1, tip: 'Schatting: € 500.000 aanschaf plus drie keer € 55.000 voor stroom en plaatsing.' },
+    { s: 4, x: PRICE.api, y: SCORE.rack, c: C.rack, i: 'cloud', n: 'Kimi via een API', side: 1, dy: -1.25, tip: 'Bij 15 miljoen tokens per maand. Bij tien keer zoveel gebruik wordt het € 7.400.' },
+    { s: 5, x: SUB3, y: SCORE.cloud, c: C.cloud, i: 'cloud', n: 'Frontier-abonnement', side: 1, tip: 'Claude Fable 5.2, € 180 per maand, met een gebruikslimiet.' }];
   const T = [
     'Kosten over drie jaar voor één persoon, exclusief btw.',
-    `De laptop: <b>25 punten</b> voor ${eur(PRICE.laptop)}.`,
-    `De Mac Studio: <b>41 punten</b> voor ${eur(PRICE.studio)}.`,
-    `Een eigen server: <b>47 punten</b> voor ${eur(RACK3)}.`,
+    `De laptop: <b>${SCORE.laptop} punten</b> voor ${eur(PRICE.laptop)}.`,
+    `De Mac Studio: <b>${SCORE.studio} punten</b> voor ${eur(PRICE.studio)}.`,
+    `Een eigen server: <b>${SCORE.rack} punten</b> voor ${eur(RACK3)}.`,
     `Datzelfde model via een API: <b>bijna ${nl(Math.round(RACK3 / PRICE.api / 100) * 100)} keer goedkoper</b>.`,
-    'Een frontier-abonnement kost evenveel als de laptop en scoort <b>40 punten hoger</b>.'];
+    `Een frontier-abonnement kost evenveel als de laptop en scoort <b>${SCORE.cloud - SCORE.laptop} punten hoger</b>.`];
   let groups = [], cur = 0;
   const show = (p, cx, cy) => { tip.innerHTML = `<strong>${p.n}</strong><br>Score ${p.y}, ${eur(p.x)}<br>${p.tip}`;
     const w = tip.offsetWidth, h = tip.offsetHeight; place(tip, { left: Math.max(0, Math.min(stage.clientWidth - w, cx - w / 2)), top: cy - h - 36 < 0 ? cy + 36 : cy - h - 36 }); tip.classList.add('on'); };
@@ -504,11 +506,11 @@ const s4 = (() => {
     name: 'Voor je geld', steps: 6,
     notes: [
       'Elke streep naar rechts is tien keer zo duur, en hoger is slimmer. Linksboven wil je dus zijn. Bij elke stap komt er een punt bij: wijs het aan voor de onderbouwing.',
-      'Onderaan staat gpt-oss-120b. Dat neemt evenveel geheugen in, maar scoort 4. Lokale modellen gaan dus hard vooruit op dezelfde hardware.',
-      'Met een Mac Studio heb je 41 punten op je eigen bureau staan. Voor één persoon is het wel veel geld.',
-      `Zes punten erbij voor ruim dertig keer de prijs van de Mac Studio. Dit doe je alleen als data het pand niet uit mag en je veel gebruikers hebt. Genoeg GPU’s huren op Azure kost ongeveer ${eur(PRICE.rentHour)} per uur: evenveel als een maand frontier-abonnement.`,
+      `Dat is het niveau van Claude Haiku 5.5, dat 34 scoort. Het grijze punt is Qwen4: evenveel geheugen, maar ${SCORE.old} punten. Een beter open model downloaden kost niets, dus je laptop kan slimmer worden zonder nieuwe hardware.`,
+      `Met een Mac Studio heb je ${SCORE.studio} punten op je eigen bureau staan. Dat zijn er maar ${SCORE.studio - SCORE.laptop} meer dan op de laptop, voor ruim drie keer zoveel geld.`,
+      `Vijf punten erbij voor ruim dertig keer de prijs van de Mac Studio. Dit doe je alleen als data het pand niet uit mag en je veel gebruikers hebt. Genoeg GPU’s huren op Azure kost ongeveer ${eur(PRICE.rentHour)} per uur: evenveel als een maand frontier-abonnement.`,
       'Het voordeel van open weights is hier vooral dat je kunt kiezen uit aanbieders. De prijs gaat uit van 15 miljoen tokens per maand. Wie de hele dag agents draait, zit al snel op het tienvoudige.',
-      'Hier draait het om: zelfde bedrag, 25 tegenover 65 punten. De laptop houdt twee voordelen: je data blijft binnen en er is geen limiet.'],
+      `Hier draait het om: zelfde bedrag, ${SCORE.laptop} tegenover ${SCORE.cloud} punten. De laptop houdt twee voordelen: je data blijft binnen en er is geen limiet.`],
     layout() {
       const W = svg.clientWidth, H = svg.clientHeight, r = rem(); svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
       const m = { l: r * 2.6, r: r * 1.2, t: r * 1.9, b: r * 2.6 }, lo = Math.log10(400), hi = 6;
@@ -518,12 +520,12 @@ const s4 = (() => {
       for (const v of [1e3, 1e4, 1e5, 1e6]) h += `<line class="grid" x1="${X(v)}" x2="${X(v)}" y1="${Y(0)}" y2="${Y(0) + 8}"/><text x="${X(v)}" y="${Y(0) + r * 1.6}" text-anchor="${v === 1e6 ? 'end' : 'middle'}">${eur(v)}</text>`;
       h += `<text x="${m.l - r * 1.8}" y="${r * .9}">Intelligence Index</text>`;
       h += `<text x="${W - m.r}" y="${Y(0) - r * .7}" text-anchor="end">Kosten over drie jaar, één persoon</text>`;
-      h += `<g data-s="4"><path class="link" pathLength="1" d="M${X(RACK3) - R} ${Y(47)}H${X(PRICE.api) + R}"/></g>`;
-      h += `<g data-s="5"><path class="link" pathLength="1" d="M${X(PRICE.laptop)} ${Y(25) - R}V${Y(65) + R}"/></g>`;
+      h += `<g data-s="4"><path class="link" pathLength="1" d="M${X(RACK3) - R} ${Y(SCORE.rack)}H${X(PRICE.api) + R}"/></g>`;
+      h += `<g data-s="5"><path class="link" pathLength="1" d="M${X(PRICE.laptop)} ${Y(SCORE.laptop) - R}V${Y(SCORE.cloud) + R}"/></g>`;
       P.forEach((p, i) => {
-        const x = X(p.x), y = Y(p.y), q = p.small ? R * .4 : R, tx = x + p.side * (q + r * .7), an = p.side > 0 ? 'start' : 'end', dy = (p.dy || 0) * r * 1.5 + (p.side < 0 ? r * -3.1 : 0);
-        const lx = p.side < 0 ? x + R : tx;
-        h += `<g data-s="${p.s}" data-i="${i}" tabindex="0" role="img" aria-label="${p.n}: score ${p.y}, ${eur(p.x)}"><circle cx="${x}" cy="${y}" r="${R * 1.5}" fill="transparent"/><g class="pt"><circle class="ring" cx="${x}" cy="${y}" r="${q}" fill="${p.c}" stroke="${C.board}" stroke-width="2"/>${p.i ? `<svg x="${x - R * .72}" y="${y - R * .72}" width="${R * 1.44}" height="${R * 1.44}" viewBox="0 0 24 24" fill="none" stroke="${C.board}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON[p.i]}</svg>` : ''}</g>
+        const x = X(p.x), y = Y(p.y), q = p.small ? R * .4 : R, tx = x + p.side * (q + r * .7), an = p.side > 0 ? 'start' : 'end', above = p.side < 0 && !p.left, dy = (p.dy || 0) * r * 1.5 + (above ? r * -3.1 : 0);   /* above: het bijschrift staat boven het punt, niet ernaast */
+        const lx = above ? x + R : tx;
+        h += `<g data-s="${p.s}" data-i="${i}" tabindex="0" role="img" aria-label="${p.n}: score ${p.y}, ${eur(p.x)}"><circle cx="${x}" cy="${y}" r="${R * (p.small ? .6 : 1.5)}" fill="transparent"/><g class="pt"><circle class="ring" cx="${x}" cy="${y}" r="${q}" fill="${p.c}" stroke="${C.board}" stroke-width="2"/>${p.i ? `<svg x="${x - R * .72}" y="${y - R * .72}" width="${R * 1.44}" height="${R * 1.44}" viewBox="0 0 24 24" fill="none" stroke="${C.board}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON[p.i]}</svg>` : ''}</g>
           <g class="txt"><text class="${p.small ? '' : 'name'}" x="${lx}" y="${y + dy + (p.small ? r * .35 : -r * .15)}" text-anchor="${an}">${p.n}</text>${p.small ? '' : `<text x="${lx}" y="${y + dy + r * 1.2}" text-anchor="${an}">${eur(p.x)}</text>`}</g></g>`;
       });
       svg.innerHTML = h; groups = [...svg.querySelectorAll('[data-s]')];
@@ -544,9 +546,9 @@ const s5 = (() => {
   const toPos = n => 1000 * Math.log(n) / Math.log(MAX), toN = p => Math.round(Math.pow(MAX, p / 1000));
   const studios = n => Math.ceil(n / PER_STUDIO);
   const A = [
-    { sc: 65, c: C.cloud, name: n => n === 1 ? 'Abonnement' : n + ' abonnementen', f: n => n * SUB3 },
-    { sc: 41, c: C.studio, name: n => n === 1 ? 'Mac Studio' : studios(n) === 1 ? 'Mac Studio, gedeeld' : studios(n) + ' Mac Studio’s, gedeeld', f: n => studios(n) * PRICE.studio },
-    { sc: 47, c: C.rack, name: () => 'Eigen GPU-server', f: () => RACK3 }];
+    { sc: SCORE.cloud, c: C.cloud, name: n => n === 1 ? 'Abonnement' : n + ' abonnementen', f: n => n * SUB3 },
+    { sc: SCORE.studio, c: C.studio, name: n => n === 1 ? 'Mac Studio' : studios(n) === 1 ? 'Mac Studio, gedeeld' : studios(n) + ' Mac Studio’s, gedeeld', f: n => studios(n) * PRICE.studio },
+    { sc: SCORE.rack, c: C.rack, name: () => 'Eigen GPU-server', f: () => RACK3 }];
   A.forEach(p => { p.l = el(root, 'lab', `<strong></strong><span>score ${p.sc}</span><span class="price"></span><span class="diff"></span>`); p.v = p.goal = 0; });
   const firstCheaper = i => { for (let k = 1; k <= MAX; k++) if (A[i].f(k) < A[0].f(k)) return k; };
   const tipStudio = firstCheaper(1), tipRack = firstCheaper(2);
@@ -588,12 +590,12 @@ const s5 = (() => {
   };
   return {
     name: 'Het team', steps: STEPS.length,
-    freeNote: 'Aannames: één Mac Studio per tien developers en één server voor iedereen. Goedkoper is niet hetzelfde als beter, dus let ook op de scores: 65 voor het abonnement, 47 voor de server en 41 voor de Mac Studio. Wie tegelijk werkt, deelt bij eigen hardware de snelheid.',
+    freeNote: `Aannames: één Mac Studio per tien developers en één server voor iedereen. Goedkoper is niet hetzelfde als beter, dus let ook op de scores: ${SCORE.cloud} voor het abonnement, ${SCORE.rack} voor de server en ${SCORE.studio} voor de Mac Studio. Wie tegelijk werkt, deelt bij eigen hardware de snelheid.`,
     notes: [
       'Hardware kun je delen, een abonnement betaal je per persoon. Daarom hangt het antwoord af van de grootte van je team. De stapel van de GPU-server loopt nog ver boven het beeld door.',
-      'Vier abonnementen kosten € 25.920, één Mac Studio € 20.800. Goedkoper is niet hetzelfde als beter: 41 tegenover 65 punten. Als alle vier tegelijk werken, delen ze de ongeveer 50 tokens per seconde.',
+      `Vier abonnementen kosten € 25.920, één Mac Studio € 20.800. Goedkoper is niet hetzelfde als beter: ${SCORE.studio} tegenover ${SCORE.cloud} punten. Als alle vier tegelijk werken, delen ze de ongeveer 50 tokens per seconde.`,
       'Aannames: één Mac Studio per tien developers, en dat is optimistisch, en één server voor iedereen. Kimi via een API blijft ook hier veel goedkoper. Een eigen server koop je voor controle over je data, niet om geld te besparen. Sleep de schuif naar de grootte van je eigen team.',
-      'Samen € 46.720 over drie jaar. Gevoelige data en eenvoudig bulkwerk gaan naar de Mac Studio, ontwerp en lastige bugs naar het abonnement. Een laptop per persoon is iets duurder en scoort lokaal 25 in plaats van 41. Werk je alleen, dan is de laptop de logische keuze.'],
+      `Samen € 46.720 over drie jaar. Gevoelige data en eenvoudig bulkwerk gaan naar de Mac Studio, ontwerp en lastige bugs naar het abonnement. Een laptop per persoon is iets duurder en scoort ${SCORE.laptop} in plaats van ${SCORE.studio}, maar dan deel je de snelheid met niemand.`],
     layout() {
       g = fit(cv); const r = rem(), lab = r * 6.7; top = $('#team').offsetHeight + r * 1.7; base = g.H - lab;
       const colW = g.W / 3, w = colW - r * 2.6, h = base - top;

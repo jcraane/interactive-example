@@ -101,8 +101,8 @@ All examples are in **Dutch** (`lang="nl"`).
   score towers, models dropped into the memory of a laptop / Mac Studio / GPU server, a ten-second token race in
   real time, score vs. three-year cost, and a team-size slider for when own hardware pays off. The "Uitleg"
   panel (N) has its own row below the scene and holds the text per step; "Cijfers" (C) lists every source and
-  assumption. The numbers date quickly: update `ASOF`, `PRICE`, the scores and speeds in the scenes, the
-  captions/uitleg and the Cijfers table together.
+  assumption. The numbers date quickly: update `ASOF`, `PRICE`, `SCORE` (all from one
+  Intelligence Index version), the speeds in the scenes, the captions/uitleg and the Cijfers table together.
 - `kansverdeling-volleybal.html` — **Kennisbank** (`category: 'Kennisbank'`): a step-by-step
   derivation of the probability distribution of a volleyball best-of-5 (how many sets A the match
   lasts). A "Volgende stap" navigator reveals the derivation one block at a time; a live p-slider
