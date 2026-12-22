@@ -92,7 +92,8 @@ All examples are in **Dutch** (`lang="nl"`).
   Delft-blue tile tableau, painted on canvas and cut into tiles, whose tiles keep turning by themselves while the
   visitor reads (the state comes back at the end of the page). Toys, all set in the house: apple-pie smell through a door with a live
   ln W curve, a histogram of all distributions (1–100 particles), a "vooruit of achteruit?" film quiz, the visitor as fridge
-  (Maxwell's demon), milk in coffee, card shuffling, earbuds in a pocket and cooling coffee. Each main section has a blank tile that
+  (Maxwell's demon), milk in coffee, card shuffling, earbuds in a pocket, cooling coffee, and
+  "Houd je huis op orde": four tidying habits to switch on for a simulated week (its time costs are stated assumptions). Each main section has a blank tile that
   gets its tegeltjeswijsheid once the experiment is done. Fonts (Grenze Gotisch, Alegreya Sans) are embedded as base64, so filter long lines when grepping.
 - `cors-explained.html` — CORS as the browser's gatekeeper ("de poortwachter van je browser"): an
   animated request-flow simulator. The user composes a cross-origin call (method, JSON vs form body,
