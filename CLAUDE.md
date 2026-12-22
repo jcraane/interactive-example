@@ -88,6 +88,12 @@ All examples are in **Dutch** (`lang="nl"`).
   spontaneously break into a backward-traveling stop-and-go shock wave past a critical density.
 - `pid-controller.html` — the PID controller: a cart-on-a-beam plant the user tunes with Kp/Ki/Kd
   sliders (plus presets) to see overshoot, steady-state error, and critically-damped settling.
+- `entropy.html` — entropy as counting ("rommel heeft de meeste loten"), deliberately outside the house style: a
+  Delft-blue tile tableau, painted on canvas and cut into tiles, whose tiles keep turning by themselves while the
+  visitor reads (the state comes back at the end of the page). Toys, all set in the house: apple-pie smell through a door with a live
+  ln W curve, a histogram of all distributions (1–100 particles), a "vooruit of achteruit?" film quiz, the visitor as fridge
+  (Maxwell's demon), milk in coffee, card shuffling, earbuds in a pocket and cooling coffee. Each main section has a blank tile that
+  gets its tegeltjeswijsheid once the experiment is done. Fonts (Grenze Gotisch, Alegreya Sans) are embedded as base64, so filter long lines when grepping.
 - `cors-explained.html` — CORS as the browser's gatekeeper ("de poortwachter van je browser"): an
   animated request-flow simulator. The user composes a cross-origin call (method, JSON vs form body,
   custom header, cookies/credentials) and the server's response (`Access-Control-Allow-Origin` value,
